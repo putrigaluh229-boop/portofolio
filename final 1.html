@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Putri Nely</title>
+
+  <!-- Font Bubble -->
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #22283a;
+      --card: #2e3448;
+      --text: #fff;
+      --accent: #6fa3ff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Bubblegum Sans', cursive;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    /* Navbar */
+    nav {
+      background: var(--card);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      text-decoration: none;
+      color: #ccc;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    /* Theme Switcher */
+    .theme-switcher {
+      text-align: center;
+      margin: 15px;
+    }
+    .theme-switcher button {
+      border: none;
+      margin: 5px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      font-family: 'Bubblegum Sans', cursive;
+    }
+    .theme-switcher button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 50px 20px;
+      background: var(--card);
+      flex-wrap: wrap;
+    }
+    header img {
+      width: 250px;
+      height: 250px;
+      border-radius: 20px;
+      border: 4px solid var(--accent);
+    }
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .socials a {
+      margin: 0 10px;
+      font-size: 28px;
+      text-decoration: none;
+      color: var(--accent);
+      transition: 0.3s;
+    }
+    .socials a:hover {
+      color: #ffcc00;
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+    h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 120px;
+      height: 4px;
+      background: var(--accent);
+      margin: 10px auto 30px;
+    }
+
+    /* About */
+    .about-text {
+      line-height: 1.6;
+      max-width: 800px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    /* Skills */
+    .skills-logos {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .skills-logos img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      transition: 0.3s;
+    }
+    .skills-logos img:hover {
+      transform: scale(1.2);
+    }
+    .skill {
+      margin: 15px 0;
+      text-align: left;
+    }
+    .bar {
+      height: 15px;
+      background: #555;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 20px;
+      width: 0;
+      animation: grow 2s forwards;
+    }
+    @keyframes grow {
+      to { width: var(--w); }
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 20px var(--accent);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent);
+    }
+
+    /* Video */
+    iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card);
+      padding: 25px;
+      text-align: center;
+    }
+    .footer-icons a {
+      margin: 0 10px;
+      display: inline-block;
+    }
+    .footer-icons img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    .footer-icons img:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 15px var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#home" class="active">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#video">VIDEO</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <button onclick="setTheme('dark')">🌙 Dark</button>
+    <button onclick="setTheme('pink')">🌸 Pink</button>
+    <button onclick="setTheme('green')">🌿 Green</button>
+    <button onclick="setTheme('rainbow')">🌈 Rainbow</button>
+  </div>
+
+  <!-- Home -->
+  <header id="home">
+    <img src="c:\Users\zyrex\Pictures\3.jpg" alt="Foto Profil">
+    <div>
+      <h1>GALUH NELY PUTRI</h1>
+      <p>Front-End Developer | Designer | Creative Thinker</p>
+      <div class="socials">
+        <a href="#">📷</a>
+        <a href="#">🎵</a>
+        <a href="#">🐱</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="about-text">
+      Saya seorang pelajar yang selalu merasa nyaman di dunia teknologi—dunia di mana semua hal bisa dipahami dengan logika. Coding mengajarkan saya bahwa setiap error pasti punya solusi, dan setiap bug pada akhirnya bisa ditemukan sumbernya lalu diperbaiki. Hidup dalam logika seperti itu terasa aman, karena seolah semua masalah bisa dikendalikan. Namun, semua berubah sejak ada satu hal yang tidak bisa saya kendalikan: perasaan saya terhadap seseorang. Diam-diam, saya sedang suka padanya. Rasanya seperti menemukan software baru yang membuat seluruh sistem saya berubah tanpa peringatan.
+
+Senyumnya hadir seperti notifikasi pop-up yang muncul tiba-tiba—tidak bisa saya abaikan meski sedang sibuk. Tatapannya seperti signal booster yang mendadak membuat hati saya punya koneksi penuh, padahal sebelumnya jaringan saya sering lost connection. Setiap kata-katanya seperti voice note yang terus ter-play di kepala, berulang-ulang tanpa tombol stop. Saya bisa fokus berjam-jam di depan layar laptop menyelesaikan bug yang rumit, tapi tidak pernah bisa memecahkan teka-teki kenapa satu orang ini mampu membuat hati saya hang hanya dengan hal-hal sederhana.
+
+Kadang saya ingin hati ini punya tombol mute supaya tidak berisik ketika rindu tiba-tiba datang di tengah malam. Atau tombol pause, agar waktu bisa berhenti sejenak saat kebetulan bertemu dengannya. Tapi di sisi lain, saya takut jika menekan tombol delete dan menghapus perasaan ini, karena siapa tahu inilah update paling penting dalam hidup saya. Jadi sekarang, saya hanya membiarkan perasaan ini berjalan seperti background process yang tidak bisa dihentikan; mungkin akan membuat sistem saya sedikit lemot, tapi juga membuat hidup saya lebih hidup.
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-logos">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="HTML">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="CSS">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" alt="Canva">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968703.png" alt="CapCut">
+      <img src="https://cdn-icons-png.flaticon.com/512/906/906324.png" alt="VS Code">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968708.png" alt="Figma">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt="Bootstrap">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733609.png" alt="GitHub">
+    </div>
+
+    <div class="skill"><p>HTML</p><div class="bar" style="--w: 95%;"><span></span></div></div>
+    <div class="skill"><p>CSS</p><div class="bar" style="--w: 90%;"><span></span></div></div>
+    <div class="skill"><p>Error Handling → berusaha tetap tenang saat cinta bertepuk sebelah tangan, meski hati sering crash.
+</p><div class="bar" style="--w: 75%;"><span></span></div></div>
+    <div class="skill"><p>Debugging Perasaan → sering mencoba memahami kenapa hati bisa error tanpa alasan yang jelas.
+</p><div class="bar" style="--w: 90%;"><span></span></div></div>
+    <div class="skill"><p>Cache & Backup → menyimpan semua kenangan manis, meski kadang ingin sekali menekan tombol delete.</p><div class="bar" style="--w: 85%;"><span></span></div></div>
+    <div class="skill"><p>Background Process → meski sibuk belajar dan berkutat dengan teknologi, rasa suka pada seseorang tetap berjalan diam-diam di belakang layar.</p><div class="bar" style="--w: 80%;"><span></span></div></div>
+    <div class="skill"><p>Editing</p><div class="bar" style="--w: 88%;"><span></span></div></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card"><h3>Portofolio</h3><p>Website portofolio pribadi.</p></div>
+      <div class="project-card"><h3>Aplikasi Kasir</h3><p>Kasir rumah makan dengan struk & QR.</p></div>
+      <div class="project-card"><h3>Kalkulator Modifikasi</h3><p>Kalkulator dengan fitur suara & tema.</p></div>
+      <div class="project-card"><h3>Game Ular</h3><p>Game snake sederhana berbasis web.</p></div>
+      <div class="project-card"><h3>To-Do List</h3><p>Aplikasi catatan tugas sederhana.</p></div>
+      <div class="project-card"><h3>Ucapan Ulang Tahun</h3><p>Ucapan ulang tahun berbasis web.</p></div>
+      <div class="project-card"><h3>Music Player</h3><p>Pemutar musik dengan playlist.</p></div>
+      <div class="project-card"><h3>Blog Sederhana</h3><p>Platform artikel dengan editor.</p></div>
+      <div class="project-card"><h3>Game Tebak Angka</h3><p>Permainan angka kombinasi logika.</p></div>
+      <div class="project-card"><h3>Chatbot</h3><p>Program AI virtual untuk menyimulasikan percakapan manusia.</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://i.ibb.co/JtrNvBc/gal1.jpg" alt="Galeri 1">
+      <img src="https://i.ibb.co/3FQPG2L/gal2.jpg" alt="Galeri 2">
+      <img src="https://i.ibb.co/zF2QmS0/gal3.jpg" alt="Galeri 3">
+      <img src="https://i.ibb.co/jRbJt4X/gal4.jpg" alt="Galeri 4">
+      <img src="https://i.ibb.co/RchscbD/gal5.jpg" alt="Galeri 5">
+      <img src="https://i.ibb.co/3W6FbhQ/gal6.jpg" alt="Galeri 6">
+      <img src="https://i.ibb.co/PMrJH8P/gal7.jpg" alt="Galeri 7">
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video">
+    <h2>Video</h2>
+    <p>"Belajar & Berkarya"</p>
+    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>Thank you for visiting 💖</p>
+    <div class="footer-icons">
+      <a href="https://www.instagram.com/putrinelyy_"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram"></a>
+      <a href="https://www.tiktok.com/@nlyy60"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968812.png" alt="TikTok"></a>
+      <a href="https://wa.me/6285888245794"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+      <a href="mailto:galuhputri526@gmail.com"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email"></a>
+    </div>
+  </footer>
+
+  <script>
+    function setTheme(mode) {
+      if(mode === 'dark'){
+        document.documentElement.style.setProperty('--bg','#22283a');
+        document.documentElement.style.setProperty('--card','#2e3448');
+        document.documentElement.style.setProperty('--text','#fff');
+        document.documentElement.style.setProperty('--accent','#6fa3ff');
+      }
+      if(mode === 'pink'){
+        document.documentElement.style.setProperty('--bg','#ffe4f1');
+        document.documentElement.style.setProperty('--card','#ffb6d9');
+        document.documentElement.style.setProperty('--text','#4a0037');
+        document.documentElement.style.setProperty('--accent','#ff3ba7');
+      }
+      if(mode === 'green'){
+        document.documentElement.style.setProperty('--bg','#e8f5e9');
+        document.documentElement.style.setProperty('--card','#a5d6a7');
+        document.documentElement.style.setProperty('--text','#1b5e20');
+        document.documentElement.style.setProperty('--accent','#4caf50');
+      }
+      if(mode === 'rainbow'){
+        document.documentElement.style.setProperty('--bg','linear-gradient(135deg,#ff9a9e,#fad0c4,#fad390,#a1c4fd,#c2e9fb)');
+        document.documentElement.style.setProperty('--card','rgba(255,255,255,0.6)');
+        document.documentElement.style.setProperty('--text','#000');
+        document.documentElement.style.setProperty('--accent','#ff3ba7');
+      }
+    }
+  </script>
+
+</body>
+</html>
